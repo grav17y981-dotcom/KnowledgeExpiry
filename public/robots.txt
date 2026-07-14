@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knowledge-expiry.netlify.app/sitemap.xml

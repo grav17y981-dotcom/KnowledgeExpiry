@@ -126,8 +126,10 @@ The public Edge route verifies Slack before acknowledging the request. A separat
 ## Known limitations
 
 - Query generation is intentionally small and tuned for a reference set of operational questions.
-- The fixed confidence numbers are heuristic UI scores, not calibrated probabilities.
+- Evidence-strength labels are heuristic signals, not calibrated probabilities.
 - Search can miss relevant messages; KnowledgeExpiry evaluates only the evidence Slack returns.
 - The same canonicalized question means case, whitespace, and trailing punctuation differences are ignored. It is not semantic question matching.
 - This repository is a single-workspace reference deployment, not a marketplace-ready multi-tenant OAuth product.
+- Signed interactive actions are workspace-scoped and expire, but action nonces are not yet consumed durably after use. A valid action can therefore be replayed during its validity window; one-time nonce protection remains planned hardening.
+- Durable cross-invocation delivery deduplication depends on Neon. If that store is unavailable, the runtime processes valid events with explicitly degraded process-local protection rather than silently dropping them, so duplicate side effects cannot be guaranteed away during the outage.
 - Human review remains required for consequential operational decisions.

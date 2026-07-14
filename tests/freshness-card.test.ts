@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { Button, KnownBlock } from "@slack/types";
 import {
+  EVIDENCE_STRENGTH_PRESENTATION,
   STATUS_PRESENTATION,
   buildFreshnessCard,
   buildOwnerReviewCard,
@@ -81,10 +82,15 @@ const source: SlackEvidence = {
 
 test("maps every normalized freshness status to visible UI", () => {
   assert.deepEqual(Object.keys(STATUS_PRESENTATION).sort(), [...FRESHNESS_STATUSES].sort());
+  assert.deepEqual(Object.keys(EVIDENCE_STRENGTH_PRESENTATION).sort(), [...FRESHNESS_STATUSES].sort());
   for (const status of FRESHNESS_STATUSES) {
     const blocks = buildFreshnessCard(result({ status }), [], { interactionMode: "none" });
-    assert.match(allRenderedText(blocks), new RegExp(STATUS_PRESENTATION[status].label));
-    assert.match(allRenderedText(blocks), new RegExp(STATUS_PRESENTATION[status].emoji));
+    const rendered = allRenderedText(blocks);
+    assert.match(rendered, new RegExp(STATUS_PRESENTATION[status].label));
+    assert.match(rendered, new RegExp(STATUS_PRESENTATION[status].emoji));
+    assert.match(rendered, new RegExp(EVIDENCE_STRENGTH_PRESENTATION[status]));
+    assert.match(rendered, /heuristic, not a probability/i);
+    assert.doesNotMatch(rendered, /Confidence:|\d+%/);
   }
 });
 

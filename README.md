@@ -27,6 +27,9 @@
 
 ---
 
+> [!IMPORTANT]
+> This repository does not provide access to a shared hosted Slack installation. The live Slack app is operated only in a private development sandbox, and the public site uses fictional examples. Anyone who forks or deploys KnowledgeExpiry must create and manage their own Slack app, hosting account, database, credentials, quotas, and any related costs.
+
 ## Why KnowledgeExpiry?
 
 Slack search can find an answer without telling you whether that answer is still safe to follow. A retired deployment command, an abandoned request form, or a previous owner can continue to look authoritative simply because the message still exists.
@@ -47,6 +50,8 @@ Slack search can find an answer without telling you whether that answer is still
 | **Zero-copy search data** | Real-Time Search results are processed transiently; durable storage excludes retrieved content and source metadata. |
 
 ## Freshness at a glance
+
+These labels are deterministic, heuristic evidence-strength signals—not probabilities.
 
 | Signal | Meaning |
 |:---:|---|
@@ -168,10 +173,12 @@ Please report security concerns privately according to [SECURITY.md](SECURITY.md
 ## Honest limitations
 
 - Query generation is deliberately bounded and keyword-based; relevant messages can be missed.
-- The displayed percentages are fixed heuristic UI scores, not calibrated probabilities.
+- Evidence-strength labels are heuristic signals, not calibrated probabilities.
 - Verification reuse applies only to the same canonicalized question (case, whitespace, and trailing punctuation are normalized); it is not semantic matching.
 - KnowledgeExpiry evaluates the evidence Slack returns. It cannot guarantee organizational truth or replace an accountable human owner.
 - This is a single-workspace reference deployment, not a marketplace-ready multi-tenant OAuth product.
+- Signed interactive actions are workspace-scoped and expire, but one-time action-nonce consumption is not yet implemented; replay hardening remains future work.
+- Durable cross-invocation deduplication depends on the verification database. During a database outage, processing continues with explicitly degraded process-local protection so valid Slack events are not silently dropped.
 
 ## Project status
 

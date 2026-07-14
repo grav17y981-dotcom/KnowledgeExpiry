@@ -21,6 +21,16 @@ export const STATUS_PRESENTATION: Record<FreshnessStatus, { label: string; emoji
   insufficient_evidence: { label: "Insufficient evidence", emoji: ":white_circle:" },
 };
 
+export const EVIDENCE_STRENGTH_PRESENTATION: Record<FreshnessStatus, string> = {
+  verified_current: "Human verification recorded",
+  likely_current: "Supporting confirmation found",
+  needs_review: "Incomplete or conflicting evidence",
+  likely_outdated: "Strong change signal",
+  superseded: "Strong replacement signal",
+  obsolete: "Human-marked obsolete",
+  insufficient_evidence: "Insufficient evidence",
+};
+
 export type FreshnessCardVerification = {
   verifierUserId: string;
   verifiedAt: string;
@@ -237,7 +247,10 @@ export function buildFreshnessCard(
 
   blocks.push({
     type: "context",
-    elements: [{ type: "mrkdwn", text: `Confidence: ${Math.round(result.confidence * 100)}%` }],
+    elements: [{
+      type: "mrkdwn",
+      text: `Evidence-strength signal: ${EVIDENCE_STRENGTH_PRESENTATION[result.status]} _(heuristic, not a probability)_`,
+    }],
   });
 
   if (sources.length > 0) {
