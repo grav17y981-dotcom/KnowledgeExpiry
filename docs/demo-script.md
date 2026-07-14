@@ -39,7 +39,7 @@ Select **Request confirmation**. In the owner review, select **Mark superseded**
 
 ## 2:10-2:30 - Persistent verified state
 
-Ask the same question again. Show the saved status, 100% confidence, verifier, verification date, and both fresh Slack sources.
+Ask the same question again. Show the saved status, human-verification metadata, evidence-strength signal, and both fresh Slack sources.
 
 Say:
 
@@ -60,3 +60,9 @@ Say:
 > KnowledgeExpiry turns Slack from searchable history into a self-correcting knowledge system.
 
 Stop the recording before three minutes and review the exported video once for readability, audio, secret exposure, and total duration.
+
+## Public portfolio cut
+
+For the public website, edit this sequence to a focused 60–90 second version: old Heroku guidance, new Vercel replacement, one question, both attributed sources, the superseded result, and human verification. The site must continue to work when no video is present.
+
+See [Demo media replacement guide](demo-media.md) for the future media, caption, and poster paths and the checklist to follow before enabling the native video element.
