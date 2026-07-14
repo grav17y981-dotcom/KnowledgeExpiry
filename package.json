@@ -1,0 +1,47 @@
+{
+  "name": "knowledge-expiry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Slack agent that checks whether workspace guidance is still trustworthy.",
+  "license": "MIT",
+  "homepage": "https://knowledge-expiry.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grav17y981-dotcom/KnowledgeExpiry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/grav17y981-dotcom/KnowledgeExpiry/issues"
+  },
+  "keywords": [
+    "slack",
+    "slack-bot",
+    "knowledge-management",
+    "real-time-search",
+    "human-in-the-loop",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/src/index.js",
+    "dev": "npm run build && npm run start",
+    "test": "npm run build && node --test --test-isolation=none dist/tests/*.test.js",
+    "check": "npm run build",
+    "verify": "npm run check && npm test",
+    "manifest:http": "node --env-file-if-exists=.env scripts/generate-http-manifest.mjs",
+    "proof:dedup-live": "node --env-file-if-exists=.env scripts/live-deduplication-proof.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.1.0",
+    "@slack/bolt": "4.7.3",
+    "@slack/types": "2.22.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="KnowledgeExpiry is a source-backed Slack agent that checks whether workspace guidance is still trustworthy.">
+    <meta name="theme-color" content="#081320">
+    <meta property="og:title" content="KnowledgeExpiry — know when yesterday's answer stopped being true">
+    <meta property="og:description" content="Search current Slack evidence, explain what changed, and give a human the final say.">
+    <meta property="og:type" content="website">
+    <title>KnowledgeExpiry — source-backed freshness checks for Slack</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell nav-wrap">
+        <a class="brand" href="#top" aria-label="KnowledgeExpiry home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M16 6.5a9.5 9.5 0 1 0 9 12.5"/>
+              <path d="M16 11v6l4 3"/>
+              <path d="m22 8 2.5 2.5L29 5.5"/>
+            </svg>
+          </span>
+          <span>KnowledgeExpiry</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#privacy">Privacy</a>
+          <a class="nav-cta" href="https://github.com/grav17y981-dotcom/KnowledgeExpiry">View on GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> Source-backed knowledge freshness for Slack</div>
+            <h1>Know when yesterday's answer <em>stopped being true.</em></h1>
+            <p class="hero-lead">KnowledgeExpiry finds the old answer, searches for newer evidence, explains what changed, and gives a human the final say.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/grav17y981-dotcom/KnowledgeExpiry#quick-start">Explore the project <span aria-hidden="true">→</span></a>
+              <a class="button button-quiet" href="https://github.com/grav17y981-dotcom/KnowledgeExpiry/blob/main/docs/architecture.md">Read the architecture</a>
+            </div>
+            <p class="hero-note"><span aria-hidden="true">◆</span> Deterministic TypeScript · no external AI model required</p>
+          </div>
+
+          <div class="result-stage" aria-label="Illustrative KnowledgeExpiry result">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <article class="result-card">
+              <header class="result-header">
+                <div class="mini-mark" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M16 6.5a9.5 9.5 0 1 0 9 12.5"/><path d="M16 11v6l4 3"/><path d="m22 8 2.5 2.5L29 5.5"/></svg>
+                </div>
+                <div>
+                  <strong>Knowledge freshness check</strong>
+                  <span>2 source messages · just now</span>
+                </div>
+                <span class="confidence">91%</span>
+              </header>
+              <div class="result-body">
+                <div class="status-pill status-red"><span></span> Superseded</div>
+                <p class="question">What is our current production deployment process?</p>
+                <div class="transition">
+                  <div><small>Original guidance</small><strong>Heroku</strong></div>
+                  <span class="arrow" aria-hidden="true">→</span>
+                  <div><small>Newer guidance</small><strong>Vercel</strong></div>
+                </div>
+                <p class="reason">A newer Slack message explicitly retires and replaces the earlier process.</p>
+                <div class="sources">
+                  <span><i class="dot dot-red"></i> Original source</span>
+                  <span><i class="dot dot-green"></i> Newer source</span>
+                </div>
+              </div>
+              <footer class="result-footer">
+                <span class="verified"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg> Human verified</span>
+                <span>Evidence stays linked</span>
+              </footer>
+            </article>
+            <div class="source-float source-old"><span></span> Earlier message</div>
+            <div class="source-float source-new"><span></span> Newer evidence</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-strip" aria-label="Project principles">
+        <div class="shell proof-grid">
+          <div><strong>Public channels only</strong><span>Permission-aware search</span></div>
+          <div><strong>Sources when available</strong><span>Direct Slack citations</span></div>
+          <div><strong>Humans stay in control</strong><span>Explicit verification</span></div>
+          <div><strong>Zero-copy retrieval</strong><span>Search results stay transient</span></div>
+        </div>
+      </section>
+
+      <section class="section problem-section">
+        <div class="shell two-column">
+          <div>
+            <div class="section-label">The missing layer</div>
+            <h2>Search finds answers.<br><span>KnowledgeExpiry checks trust.</span></h2>
+          </div>
+          <div class="problem-copy">
+            <p>Old instructions do not disappear when a process changes. They stay searchable—often looking just as credible as the new answer.</p>
+            <p>KnowledgeExpiry compares the evidence around an answer, surfaces decisive changes, and chooses uncertainty over invention when the sources are not strong enough.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section flow-section" id="how-it-works">
+        <div class="shell">
+          <div class="section-heading">
+            <div class="section-label">How it works</div>
+            <h2>From question to verified knowledge.</h2>
+            <p>One explainable loop, built inside Slack.</p>
+          </div>
+          <div class="flow-grid">
+            <article class="flow-card">
+              <span class="step">01</span>
+              <div class="flow-icon">?</div>
+              <h3>Ask naturally</h3>
+              <p>Start with the question your team already has in the app's Messages tab.</p>
+            </article>
+            <article class="flow-card">
+              <span class="step">02</span>
+              <div class="flow-icon search-icon" aria-hidden="true"></div>
+              <h3>Search live context</h3>
+              <p>Retrieve bounded, permission-aware evidence from public Slack messages.</p>
+            </article>
+            <article class="flow-card">
+              <span class="step">03</span>
+              <div class="flow-icon compare-icon" aria-hidden="true">⇄</div>
+              <h3>Compare the signals</h3>
+              <p>Detect replacement, contradiction, owner changes, or a current confirmation.</p>
+            </article>
+            <article class="flow-card featured">
+              <span class="step">04</span>
+              <div class="flow-icon check-icon" aria-hidden="true">✓</div>
+              <h3>Verify with a human</h3>
+              <p>Record the decision while fresh source evidence stays inside Slack.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section spectrum-section">
+        <div class="shell spectrum-grid">
+          <div class="spectrum-copy">
+            <div class="section-label">Calibrated answers</div>
+            <h2>Not everything is simply current or stale.</h2>
+            <p>The result reflects the strength of the evidence. If there is no decisive source, the system asks for review instead of manufacturing certainty.</p>
+          </div>
+          <div class="status-stack" aria-label="Knowledge freshness statuses">
+            <div class="status-row current"><span class="status-dot"></span><strong>Likely current</strong><small>Newer confirmation found</small><b>75%</b></div>
+            <div class="status-row review"><span class="status-dot"></span><strong>Needs review</strong><small>No decisive change found</small><b>35–45%</b></div>
+            <div class="status-row outdated"><span class="status-dot"></span><strong>Likely outdated</strong><small>Tool, version, or owner changed</small><b>78–86%</b></div>
+            <div class="status-row superseded"><span class="status-dot"></span><strong>Superseded</strong><small>Explicit replacement found</small><b>91%</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section privacy-section" id="privacy">
+        <div class="shell privacy-grid">
+          <div class="privacy-visual" aria-hidden="true">
+            <div class="boundary slack-boundary">
+              <span>Slack</span>
+              <strong>Retrieved content</strong>
+              <small>processed transiently</small>
+            </div>
+            <div class="boundary-line"><span>decision only</span></div>
+            <div class="boundary data-boundary">
+              <span>Database</span>
+              <strong>Minimal decision data</strong>
+              <small>question key · status · verifier · retention</small>
+            </div>
+          </div>
+          <div class="privacy-copy">
+            <div class="section-label">Privacy by boundary</div>
+            <h2>The answer can be useful without copying the conversation.</h2>
+            <ul>
+              <li><span>✓</span> Public-channel search only</li>
+              <li><span>✓</span> Search results and source metadata are not persisted</li>
+              <li><span>✓</span> Credentials remain environment variables</li>
+              <li><span>✓</span> Owner review requires an explicit action</li>
+              <li><span>✓</span> Missing evidence fails safely</li>
+            </ul>
+            <a class="text-link" href="https://github.com/grav17y981-dotcom/KnowledgeExpiry/blob/main/docs/architecture.md">Explore the trust boundaries <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-section">
+        <div class="shell final-card">
+          <div>
+            <div class="section-label">Open source · MIT</div>
+            <h2>Give your team's knowledge a freshness layer.</h2>
+            <p>Explore the implementation, run the full test suite, and build on the reference architecture.</p>
+          </div>
+          <a class="button button-light" href="https://github.com/grav17y981-dotcom/KnowledgeExpiry">View KnowledgeExpiry on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 6.5a9.5 9.5 0 1 0 9 12.5"/><path d="M16 11v6l4 3"/><path d="m22 8 2.5 2.5L29 5.5"/></svg></span><span>KnowledgeExpiry</span></a>
+        <p>A source-backed Slack knowledge freshness agent.</p>
+        <div class="footer-links"><a href="https://github.com/grav17y981-dotcom/KnowledgeExpiry">GitHub</a><a href="https://github.com/grav17y981-dotcom/KnowledgeExpiry/blob/main/SECURITY.md">Security</a><a href="https://github.com/grav17y981-dotcom/KnowledgeExpiry/blob/main/LICENSE">MIT License</a></div>
+      </div>
+    </footer>
+  </body>
+</html>

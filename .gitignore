@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+data/*.json
+!data/.gitkeep
+manifest.http.generated.json
+.netlify/
+.tmp/
+project_summary_render/
+
+# Local project-summary working files. Keep these out of public commits.
+KnowledgeExpiry*.docx
+create_project_summary.py
+remove_class_header.py
